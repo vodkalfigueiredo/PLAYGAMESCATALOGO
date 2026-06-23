@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayGames | Finalizar Compra</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/logo.png">
+
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* Estilos adicionais específicos para a página de Checkout */
+    .checkout-page {
+      padding: 140px 0 80px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 230, 0, 0.03) 0%, transparent 40%),
+                  linear-gradient(180deg, var(--color-bg-base) 0%, #0d0d12 100%);
+    }
+
+    .checkout-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-text-medium);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 30px;
+      transition: var(--transition-smooth);
+    }
+
+    .back-btn:hover {
+      color: var(--color-primary);
+      transform: translateX(-4px);
+    }
+
+    .checkout-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .checkout-card {
+        grid-template-columns: 400px 1fr;
+      }
+    }
+
+    .checkout-cover-img {
+      width: 100%;
+      height: 100%;
+      min-height: 450px;
+      object-fit: cover;
+      background: #111;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .checkout-info-panel {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .checkout-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .checkout-platform-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255, 230, 0, 0.05);
+      color: var(--color-primary);
+      border: 1px solid rgba(255, 230, 0, 0.2);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .checkout-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(255, 230, 0, 0.1);
+    }
+
+    .checkout-meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .checkout-meta-label {
+      font-size: 0.75rem;
+      color: var(--color-text-low);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .checkout-meta-val {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--color-text-high);
+    }
+
+    .checkout-description {
+      color: var(--color-text-medium);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+
+    .checkout-action-section {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .price-display {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-lbl {
+      font-size: 0.85rem;
+      color: var(--color-text-medium);
+      text-transform: uppercase;
+    }
+
+    .price-val {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-text-high);
+    }
+
+    .btn-whatsapp-buy {
+      background: #25d366;
+      border-color: #25d366;
+      color: #ffffff;
+      width: 100%;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-whatsapp-buy:hover {
+      background: #1ebea5;
+      border-color: #1ebea5;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+    }
+
+    /* Regras de Responsividade para Mobile View no Checkout */
+    @media (max-width: 768px) {
+      .checkout-page {
+        padding: 90px 0 40px;
+      }
+      .checkout-cover-img {
+        min-height: 280px;
+        height: 280px;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .checkout-info-panel {
+        padding: 24px;
+      }
+      .checkout-title {
+        font-size: 1.6rem;
+      }
+      .checkout-meta {
+        margin-bottom: 20px;
+        gap: 15px;
+      }
+      .checkout-description {
+        margin-bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- HEADER --- -->
+  <header id="main-header" style="position: absolute;">
+    <div class="header-container">
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/logo.png" alt="PlayGames Logo" class="logo-img" style="height: 60px; object-fit: contain;">
+      </a>
+      
+      <div class="header-actions">
+        <a href="index.html" class="help-badge-header" style="text-decoration: none;">
+          Voltar ao Início
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- MAIN CHECKOUT SECTION --- -->
+  <main class="checkout-page">
+    <div class="checkout-wrapper">
+      <a href="index.html" class="back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Voltar para a Loja
+      </a>
+
+      <div class="checkout-card">
+        <img id="game-cover" class="checkout-cover-img" src="" alt="Capa do Jogo">
+        <div class="checkout-info-panel">
+          <div>
+            <span id="game-platform" class="checkout-platform-badge">-</span>
+            <h2 id="game-title" class="checkout-title">-</h2>
+            <div id="game-genre" style="color: var(--color-primary); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 25px;">-</div>
+            
+            <div class="checkout-meta">
+              <div class="checkout-meta-item">
+                <span class="checkout-meta-label">Desenvolvedor</span>
+                <span id="game-developer" class="checkout-meta-val">-</span>
+              </div>
+              <div class="checkout-meta-item">
+                <span class="checkout-meta-label">Ano de Lançamento</span>
+                <span id="game-year" class="checkout-meta-val">-</span>
+              </div>
+            </div>
+
+            <p id="game-desc" class="checkout-description">-</p>
+          </div>
+
+          <div class="checkout-action-section">
+            <div class="price-display">
+              <span class="price-lbl">Preço do Jogo</span>
+              <span id="game-price" class="price-val">R$ 0,00</span>
+            </div>
+            
+            <button id="buy-whatsapp-btn" class="btn btn-whatsapp-buy">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 5px;">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Comprar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const GAMES_DATABASE = [
+      {
+        id: 1,
+        title: "Cyberpunk 2077",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Ação",
+        developer: "CD Projekt Red",
+        year: 2020,
+        price: 129.90,
+        ps4Price: 99.90,
+        ps5Price: 129.90,
+        xboxPrice: 119.90,
+        image: "assets/cyberpunk.png",
+        desc: "Entre no mundo aberto massivo de Night City como V, um mercenário em busca de um implante único que carrega a chave para a imortalidade. Inclui aprimoramentos para a nova geração."
+      },
+      {
+        id: 2,
+        title: "Marvel's Spider-Man 2",
+        platform: "ps5",
+        genre: "Ação / Aventura",
+        developer: "Insomniac Games",
+        year: 2023,
+        price: 249.90,
+        image: "assets/spiderman2.png",
+        desc: "Os Spiders Peter Parker e Miles Morales estão de volta em uma nova e incrível aventura da aclamada franquia Marvel's Spider-Man. Balance, salte e use as novas Asas de Teia para viajar pela Nova York da Marvel."
+      },
+      {
+        id: 3,
+        title: "Elden Ring: Shadow of the Erdtree",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Soulslike",
+        developer: "FromSoftware",
+        year: 2024,
+        price: 199.90,
+        ps4Price: 149.90,
+        ps5Price: 199.90,
+        xboxPrice: 189.90,
+        image: "assets/eldenring.png",
+        desc: "Uma nova aventura ambientada na Terra das Sombras, cheia de mistérios, masmorras perigosas e novos inimigos, armas e equipamentos. Descubra o lado oculto da história da Erdtree."
+      },
+      {
+        id: 4,
+        title: "God of War Ragnarök",
+        platform: "ps4/ps5",
+        genre: "Ação / Aventura",
+        developer: "Santa Monica Studio",
+        year: 2022,
+        price: 160.00,
+        ps4Price: 160.00,
+        ps5Price: 160.00,
+        image: "assets/godofwar.png",
+        desc: "Junte-se a Kratos e Atreus em uma jornada mítica para obter respostas antes que o Ragnarök comece. Juntos, pai e filho devem arriscar tudo ao explorarem cada um dos Nove Reinos."
+      },
+      {
+        id: 5,
+        title: "Forza Horizon 5",
+        platform: "xbox",
+        genre: "Corrida / Simulação",
+        developer: "Playground Games",
+        year: 2021,
+        price: 129.90,
+        image: "assets/forza5.png",
+        desc: "Sua aventura Horizon definitiva está esperando! Explore as paisagens vibrantes e em constante evolução do mundo aberto do México, com uma ação de condução ilimitada e divertida em centenas dos melhores carros do mundo."
+      },
+      {
+        id: 6,
+        title: "Halo Infinite",
+        platform: "xbox",
+        genre: "FPS / Ação",
+        developer: "344 Industries",
+        year: 2021,
+        price: 99.90,
+        image: "assets/halo.png",
+        desc: "Quando toda a esperança foi perdida e o destino da humanidade está em jogo, o Master Chief está pronto para enfrentar o inimigo mais implacável que já encarou. Entre na armadura do maior herói da humanidade."
+      },
+      {
+        id: 7,
+        title: "Red Dead Redemption 2",
+        platform: "ps4/ps5/xbox",
+        genre: "Mundo Aberto / Ação",
+        developer: "Rockstar Games",
+        year: 2018,
+        price: 99.90,
+        ps4Price: 79.90,
+        ps5Price: 99.90,
+        xboxPrice: 89.90,
+        image: "assets/reddead2.png",
+        desc: "Estados Unidos, 1899. O fim da era do velho oeste começou. Depois que um assalto dá terrivelmente errado na cidade de Blackwater, Arthur Morgan e a gangue Van der Linde são forçados a fugir."
+      },
+      {
+        id: 8,
+        title: "Starfield",
+        platform: "xbox",
+        genre: "RPG / Espaço",
+        developer: "Bethesda Game Studios",
+        year: 2023,
+        price: 189.90,
+        image: "assets/starfield.png",
+        desc: "Starfield é o primeiro universo novo em 25 anos da Bethesda Game Studios. Neste RPG para a nova geração ambientado entre as estrelas, crie o personagem que você quiser e explore com liberdade inigualável."
+      },
+      {
+        id: 9,
+        title: "Grand Theft Auto V",
+        platform: "ps4/ps5/xbox",
+        genre: "Mundo Aberto / Ação",
+        developer: "Rockstar Games",
+        year: 2022,
+        price: 120.00,
+        ps4Price: 120.00,
+        ps5Price: 120.00,
+        xboxPrice: 89.90,
+        image: "assets/gtav.png",
+        desc: "Experimente o aclamado world open da Rockstar Games. Quando um malandro de rua, um ladrão de bancos aposentado e um psicopata aterrorizante se envolvem com a criminalidade, eles devem realizar golpes ousados para sobreviver em Los Santos."
+      },
+      {
+        id: 10,
+        title: "Mortal Kombat 1",
+        platform: "ps5/xbox",
+        genre: "Luta / Ação",
+        developer: "NetherRealm Studios",
+        year: 2023,
+        price: 229.90,
+        ps5Price: 229.90,
+        xboxPrice: 229.90,
+        image: "assets/mk1.png",
+        desc: "Descubra um Universo de Mortal Kombat renascido, criado pelo Deus do Fogo Liu Kang. Mortal Kombat 1 inaugura uma nova era da icônica franquia com um novo sistema de combate, modos de jogo e fatalities!"
+      },
+      {
+        id: 11,
+        title: "Mortal Kombat X",
+        platform: "ps4/ps5/xbox",
+        genre: "Luta / Ação",
+        developer: "NetherRealm Studios",
+        year: 2015,
+        price: 59.90,
+        ps4Price: 39.90,
+        ps5Price: 59.90,
+        xboxPrice: 49.90,
+        image: "assets/mkx.png",
+        desc: "Mortal Kombat X combina uma apresentação cinematográfica inigualável com uma jogabilidade totalmente nova. Pela primeira vez, os jogadores podem escolher entre múltiplas variações de cada personagem, afetando a estratégia e o estilo de luta."
+      },
+      {
+        id: 12,
+        title: "Resident Evil 4",
+        platform: "ps4/ps5/xbox",
+        genre: "Survival Horror / Ação",
+        developer: "Capcom",
+        year: 2023,
+        price: 165.00,
+        ps4Price: 165.00,
+        ps5Price: 165.00,
+        xboxPrice: 159.90,
+        image: "assets/re4.png",
+        desc: "Sobrevivência é apenas o começo. Seis anos após o desastre biológico em Raccoon City, o agente Leon S. Kennedy é enviado para resgatar a filha raptada do presidente dos EUA em uma isolada vila europeia."
+      },
+      {
+        id: 13,
+        title: "The Last of Us Part I",
+        platform: "ps5",
+        genre: "Ação / Aventura",
+        developer: "Naughty Dog",
+        year: 2022,
+        price: 199.90,
+        image: "assets/tlou1.png",
+        desc: "Experimente a narrativa emocional e os personagens inesquecíveis em The Last of Us, vencedor de mais de 200 prêmios de Jogo do Ano, totalmente reconstruído para o console PlayStation 5."
+      },
+      {
+        id: 14,
+        title: "Microsoft Flight Simulator",
+        platform: "ps5/xbox",
+        genre: "Simulação / Aviação",
+        developer: "Asobo Studio / Xbox Game Studios",
+        year: 2024,
+        price: 149.90,
+        ps5Price: 199.90,
+        xboxPrice: 149.90,
+        image: "assets/mfs.png",
+        desc: "De aviões leves a jatos de fuselagem larga, pilote aeronaves altamente detalhadas e precisas no simulador de voo definitivo. Agora também disponível para PlayStation 5."
+      },
+      {
+        id: 15,
+        title: "Gears 5",
+        platform: "xbox",
+        genre: "Tiro / Ação",
+        developer: "The Coalition",
+        year: 2019,
+        price: 59.90,
+        image: "assets/gears5.png",
+        desc: "Uma das sagas mais aclamadas dos videogames, Gears está maior do que nunca, com comics, cinco modos empolgantes e a campanha mais profunda até agora."
+      },
+      {
+        id: 16,
+        title: "EA Sports FC 24",
+        platform: "ps4/ps5/xbox",
+        genre: "Esporte / Futebol",
+        developer: "EA Sports",
+        year: 2023,
+        price: 100.00,
+        ps4Price: 100.00,
+        ps5Price: 100.00,
+        xboxPrice: 100.00,
+        image: "assets/fc24.png",
+        desc: "EA SPORTS FC 24 traz para você o Jogo de Todo Mundo, a experiência mais autêntica de futebol de todos os tempos com PlayStyles otimizada pela Opta e uma engine Frostbite aprimorada."
+      },
+      {
+        id: 17,
+        title: "Hogwarts Legacy",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Mundo Aberto",
+        developer: "Avalanche Software",
+        year: 2023,
+        price: 159.90,
+        ps4Price: 129.90,
+        ps5Price: 159.90,
+        xboxPrice: 149.90,
+        image: "assets/hogwarts.png",
+        desc: "Hogwarts Legacy é um RPG de ação imersivo e de mundo aberto ambientado no mundo apresentado pela primeira vez nos livros do Harry Potter. Agora você pode assumir o controle da ação e ser o centro de sua própria aventura no mundo bruxo."
+      },
+      {
+        id: 18,
+        title: "Diablo IV",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Hack 'n' Slash",
+        developer: "Blizzard Entertainment",
+        year: 2023,
+        price: 189.90,
+        ps4Price: 159.90,
+        ps5Price: 189.90,
+        xboxPrice: 179.90,
+        image: "assets/diablo4.png",
+        desc: "Diablo IV é a experiência definitiva de RPG de ação, trazendo uma quantidade infinita de males para abater, inúmeras habilidades para dominar, masmorras pesadelo e saques lendários."
+      },
+      {
+        id: 19,
+        title: "Resident Evil Village",
+        platform: "ps4/ps5/xbox",
+        genre: "Survival Horror / Ação",
+        developer: "Capcom",
+        year: 2021,
+        price: 89.90,
+        ps4Price: 69.90,
+        ps5Price: 89.90,
+        xboxPrice: 79.90,
+        image: "assets/revillage.png",
+        desc: "Vivencie o survival horror como nunca antes no oitavo título principal da franquia Resident Evil. Ambientado alguns anos após os eventos terríveis do aclamado Resident Evil 7."
+      },
+      {
+        id: 20,
+        title: "It Takes Two",
+        platform: "ps4/ps5/xbox",
+        genre: "Co-op / Plataforma",
+        developer: "Hazelight Studios",
+        year: 2021,
+        price: 69.90,
+        ps4Price: 59.90,
+        ps5Price: 69.90,
+        xboxPrice: 69.90,
+        image: "assets/ittakestwo.png",
+        desc: "Embarque na jornada mais louca da sua vida em It Takes Two, uma aventura de plataforma que quebra gêneros, criada puramente para o jogo cooperativo. Convide um amigo para jogar de graça."
+      },
+      {
+        id: 21,
+        title: "Assassin's Creed Valhalla",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Ação",
+        developer: "Ubisoft Montreal",
+        year: 2020,
+        price: 89.90,
+        ps4Price: 69.90,
+        ps5Price: 89.90,
+        xboxPrice: 79.90,
+        image: "assets/acvalhalla.png",
+        desc: "Torne-se Eivor, uma lenda viking em busca de glória. Explore um mundo aberto dinâmico e belíssimo na Inglaterra da Idade das Trevas. Ataque seus inimigos, expanda seu assentamento e consolide seu poder."
+      },
+      {
+        id: 22,
+        title: "The Witcher 3: Wild Hunt",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Ação",
+        developer: "CD Projekt Red",
+        year: 2015,
+        price: 99.90,
+        ps4Price: 79.90,
+        ps5Price: 99.90,
+        xboxPrice: 89.90,
+        image: "assets/witcher3.png",
+        desc: "Torne-se Geralt de Rívia, um caçador de monstros mercenário, e explore o Continente devastado pela guerra e infestado de feras em sua busca pela Criança da Profecia."
+      },
+      {
+        id: 23,
+        title: "Resident Evil 2",
+        platform: "ps4/ps5/xbox",
+        genre: "Survival Horror",
+        developer: "Capcom",
+        year: 2019,
+        price: 79.90,
+        ps4Price: 59.90,
+        ps5Price: 79.90,
+        xboxPrice: 69.90,
+        image: "assets/re2.png",
+        desc: "Um clássico do horror de sobrevivência totalmente refeito. Acompanhe o policial novato Leon S. Kennedy e a estudante universitária Claire Redfield enquanto tentam escapar de Raccoon City."
+      },
+      {
+        id: 24,
+        title: "Doom Eternal",
+        platform: "ps4/ps5/xbox",
+        genre: "FPS / Ação",
+        developer: "id Software",
+        year: 2020,
+        price: 69.90,
+        ps4Price: 49.90,
+        ps5Price: 69.90,
+        xboxPrice: 59.90,
+        image: "assets/doometernal.png",
+        desc: "Os exércitos do inferno invadiram a Terra. Torne-se o Slayer em uma campanha épica para um jogador para derrotar demônios entre dimensões e impedir a destruição final da humanidade."
+      },
+      {
+        id: 25,
+        title: "Assassin's Creed Mirage",
+        platform: "ps4/ps5/xbox",
+        genre: "Ação / Aventura",
+        developer: "Ubisoft",
+        year: 2023,
+        price: 149.90,
+        ps4Price: 119.90,
+        ps5Price: 149.90,
+        xboxPrice: 139.90,
+        image: "assets/acmirage.png",
+        desc: "Vivencie a história de Basim, um astuto ladrão de rua com visões pesadelo em busca de respostas e justiça, vagando pelas ruas movimentadas da Bagdá do século IX."
+      },
+      {
+        id: 26,
+        title: "LEGO Star Wars: The Skywalker Saga",
+        platform: "ps4/ps5/xbox",
+        genre: "Aventura / Lego",
+        developer: "Traveller's Tales",
+        year: 2022,
+        price: 89.90,
+        ps4Price: 69.90,
+        ps5Price: 89.90,
+        xboxPrice: 79.90,
+        image: "assets/legostarwars.png",
+        desc: "Jogue todos os nove filmes da saga Star Wars em um jogo LEGO inovador e hilário. Explore a galáxia com total liberdade e dezenas de personagens icônicos."
+      },
+      {
+        id: 27,
+        title: "Street Fighter 6",
+        platform: "ps4/ps5/xbox",
+        genre: "Luta / Ação",
+        developer: "Capcom",
+        year: 2023,
+        price: 179.90,
+        ps4Price: 139.90,
+        ps5Price: 179.90,
+        xboxPrice: 169.90,
+        image: "assets/sf6.png",
+        desc: "A evolução dos jogos de luta começa aqui. Alimentado pela RE Engine da Capcom, Street Fighter 6 apresenta três modos de jogo distintos: Fighting Ground, World Tour e Battle Hub."
+      },
+      {
+        id: 28,
+        title: "Fallout 4",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Mundo Aberto",
+        developer: "Bethesda Game Studios",
+        year: 2015,
+        price: 59.90,
+        ps4Price: 39.90,
+        ps5Price: 59.90,
+        xboxPrice: 49.90,
+        image: "assets/fallout4.png",
+        desc: "Como o único sobrevivente do Refúgio 111, você entra em um mundo destruído pela guerra nuclear. Cada segundo é uma luta pela sobrevivência, e cada escolha é sua."
+      },
+      {
+        id: 29,
+        title: "The Elder Scrolls V: Skyrim Special Edition",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Fantasia",
+        developer: "Bethesda Game Studios",
+        year: 2016,
+        price: 79.90,
+        ps4Price: 49.90,
+        ps5Price: 79.90,
+        xboxPrice: 69.90,
+        image: "assets/skyrim.png",
+        desc: "Vencedor de mais de 200 prêmios de Jogo do Ano, Skyrim Special Edition dá vida à fantasia épica com detalhes impressionantes. A Edição Especial inclui add-ons oficiais e mods."
+      },
+      {
+        id: 30,
+        title: "Monster Hunter Wilds",
+        platform: "ps5/xbox",
+        genre: "RPG / Caça",
+        developer: "Capcom",
+        year: 2025,
+        price: 249.90,
+        ps5Price: 249.90,
+        xboxPrice: 249.90,
+        image: "assets/mhwilds.png",
+        desc: "Forje novas alianças e cace monstros gigantescos em um ecossistema dinâmico e em constante mudança. A próxima evolução do aclamado RPG de ação da Capcom."
+      },
+      {
+        id: 31,
+        title: "Tekken 8",
+        platform: "ps5/xbox",
+        genre: "Luta / Ação",
+        developer: "Bandai Namco",
+        year: 2024,
+        price: 199.90,
+        ps5Price: 199.90,
+        xboxPrice: 199.90,
+        image: "assets/tekken8.png",
+        desc: "Prepare-se para o próximo capítulo da lendária franquia de luta. Visuais impressionantes, novos personagens e um sistema de combate agressivo redefinem o confronto mortal."
+      },
+      {
+        id: 32,
+        title: "Lies of P",
+        platform: "ps4/ps5/xbox",
+        genre: "RPG / Soulslike",
+        developer: "Round8 Studio",
+        year: 2023,
+        price: 169.90,
+        ps4Price: 129.90,
+        ps5Price: 169.90,
+        xboxPrice: 159.90,
+        image: "assets/liesofp.png",
+        desc: "Você é um boneco criado por Gepeto que está preso em uma teia de mentiras, cercado por monstros inimagináveis e figuras pouco confiáveis na cidade decadente de Krat."
+      },
+      {
+        id: 33,
+        title: "Star Wars Jedi: Survivor",
+        platform: "ps4/ps5/xbox",
+        genre: "Ação / Aventura",
+        developer: "Respawn Entertainment",
+        year: 2023,
+        price: 159.90,
+        ps4Price: 119.90,
+        ps5Price: 159.90,
+        xboxPrice: 149.90,
+        image: "assets/jedisurvivor.png",
+        desc: "A história de Cal Kestis continua neste jogo de ação e aventura em terceira pessoa da Respawn Entertainment, agora expandida para consoles da antiga e nova geração."
+      },
+      {
+        id: 34,
+        title: "EA Sports FC 25",
+        platform: "ps4/ps5/xbox",
+        genre: "Esportes / Futebol",
+        developer: "EA Sports",
+        year: 2024,
+        price: 120.00,
+        ps4Price: 100.00,
+        ps5Price: 100.00,
+        xboxPrice: 120.00,
+        image: "assets/fc25.png",
+        desc: "Entre em campo com o EA SPORTS FC 25 e gerencie seu time rumo à glória. Com o novo sistema FC IQ, experimente táticas ultra-realistas inspiradas no futebol moderno."
+      },
+      {
+        id: 35,
+        title: "Baldur's Gate 3",
+        platform: "ps5/xbox",
+        genre: "RPG / Fantasia",
+        developer: "Larian Studios",
+        year: 2023,
+        price: 199.90,
+        ps5Price: 199.90,
+        xboxPrice: 199.90,
+        image: "assets/baldursgate3.png",
+        desc: "Reúna seu grupo e volte aos Reinos Esquecidos em uma história de companheirismo e traição, sacrifício e sobrevivência, e a atração do poder absoluto."
+      }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const gameId = parseInt(urlParams.get("id"), 10);
+      
+      const game = GAMES_DATABASE.find(g => g.id === gameId);
+      
+      if (!game) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      document.getElementById("game-cover").src = game.image;
+      document.getElementById("game-cover").alt = "Capa de " + game.title;
+      
+      let platText = "";
+      let badgeClass = "";
+      
+      const platforms = game.platform.split('/');
+      if (platforms.length > 1) {
+        platText = platforms.map(p => {
+          if (p === "xbox") return "Xbox";
+          return p.toUpperCase();
+        }).join(' / ');
+        badgeClass = "badge-multi";
+      } else {
+        platText = game.platform === "xbox" ? "Xbox Series X|S" : game.platform.toUpperCase();
+        badgeClass = "badge-" + game.platform;
+      }
+      
+      document.getElementById("game-platform").textContent = platText;
+      document.getElementById("game-platform").className = "checkout-platform-badge " + badgeClass;
+      
+      document.getElementById("game-title").textContent = game.title;
+      document.getElementById("game-genre").textContent = game.genre;
+      document.getElementById("game-developer").textContent = game.developer;
+      document.getElementById("game-year").textContent = game.year;
+      document.getElementById("game-desc").textContent = game.desc;
+
+      const actionSection = document.querySelector(".checkout-action-section");
+      actionSection.innerHTML = "";
+      
+      if (platforms.length > 1) {
+        const priceWrapper = document.createElement("div");
+        priceWrapper.className = "price-display";
+        priceWrapper.style.flexDirection = "column";
+        priceWrapper.style.alignItems = "stretch";
+        priceWrapper.style.gap = "8px";
+        
+        let priceRowsHtml = "";
+        
+        platforms.forEach((plat, index) => {
+          let label = "";
+          let priceVal = game.price;
+          
+          if (plat === "ps4") {
+            label = "Preço PS4";
+            priceVal = game.ps4Price || game.price;
+          } else if (plat === "ps5") {
+            label = "Preço PS5";
+            priceVal = game.ps5Price || game.price;
+          } else if (plat === "xbox") {
+            label = "Preço Xbox";
+            priceVal = game.xboxPrice || game.price;
+          }
+          
+          const isLast = index === platforms.length - 1;
+          const borderStyle = isLast ? "" : "border-bottom: 1px dashed rgba(255, 230, 0, 0.15); padding-bottom: 8px;";
+          const paddingTop = index === 0 ? "" : "padding-top: 4px;";
+          
+          priceRowsHtml += `
+            <div style="display: flex; justify-content: space-between; align-items: center; ${borderStyle} ${paddingTop}">
+              <span class="price-lbl">${label}</span>
+              <span class="price-val" style="font-size: 1.6rem;">R$ ${priceVal.toFixed(2).replace(".", ",")}</span>
+            </div>
+          `;
+        });
+        
+        priceWrapper.innerHTML = priceRowsHtml;
+        actionSection.appendChild(priceWrapper);
+        
+        platforms.forEach(plat => {
+          let btnLabel = "";
+          let btnBg = "";
+          let btnShadow = "";
+          let priceVal = game.price;
+          let platformNameForMessage = "";
+          
+          if (plat === "ps4") {
+            btnLabel = "Comprar para PS4";
+            btnBg = "#0072ce";
+            btnShadow = "rgba(0, 114, 206, 0.25)";
+            priceVal = game.ps4Price || game.price;
+            platformNameForMessage = "PS4";
+          } else if (plat === "ps5") {
+            btnLabel = "Comprar para PS5";
+            btnBg = "#003087";
+            btnShadow = "rgba(0, 48, 135, 0.25)";
+            priceVal = game.ps5Price || game.price;
+            platformNameForMessage = "PS5";
+          } else if (plat === "xbox") {
+            btnLabel = "Comprar para Xbox";
+            btnBg = "#107c10";
+            btnShadow = "rgba(16, 124, 16, 0.25)";
+            priceVal = game.xboxPrice || game.price;
+            platformNameForMessage = "Xbox Series X|S";
+          }
+          
+          const btn = document.createElement("button");
+          btn.className = "btn btn-whatsapp-buy";
+          btn.style.background = btnBg;
+          btn.style.borderColor = btnBg;
+          btn.style.boxShadow = `0 6px 20px ${btnShadow}`;
+          btn.style.marginBottom = "8px";
+          btn.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 8px;">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            ${btnLabel}
+          `;
+          btn.addEventListener("click", () => triggerBuy(platformNameForMessage, priceVal));
+          actionSection.appendChild(btn);
+        });
+      } else {
+        const priceWrapper = document.createElement("div");
+        priceWrapper.className = "price-display";
+        priceWrapper.innerHTML = `
+          <span class="price-lbl">Preço do Jogo</span>
+          <span id="game-price" class="price-val">R$ ${game.price.toFixed(2).replace(".", ",")}</span>
+        `;
+        actionSection.appendChild(priceWrapper);
+        
+        const btnSingle = document.createElement("button");
+        btnSingle.className = "btn btn-whatsapp-buy";
+        btnSingle.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 8px;">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Comprar
+        `;
+        const platTextLabel = game.platform === "xbox" ? "Xbox Series X|S" : game.platform.toUpperCase();
+        btnSingle.addEventListener("click", () => {
+          triggerBuy(platTextLabel, game.price);
+        });
+        actionSection.appendChild(btnSingle);
+      }
+
+      function triggerBuy(platformName, priceVal) {
+        const formattedPrice = "R$ " + priceVal.toFixed(2).replace(".", ",");
+        
+        const messageText = "Ol\u00E1! \uD83D\uDE0A\n\n" +
+                            "\uD83D\uDED2 Carrinho:\n" +
+                            "\u2022 1 Jogo: " + platformName + "\n\n" +
+                            "\uD83D\uDCB0 Valor: " + formattedPrice + "\n\n" +
+                            "\uD83D\uDCCC Forma de pagamento: PIX\n\n" +
+                            "Assim que o pagamento for realizado, envie o comprovante para darmos continuidade ao seu pedido. \uD83D\uDE80\n\n" +
+                            "Agradecemos pela prefer\u00EAncia! \u2728";
+        
+        const encodedMessage = encodeURIComponent(messageText);
+        const whatsappNumber = "5594991149412";
+        
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        window.open(whatsappUrl, "_blank");
+      }
+    });
+  </script>
+</body>
+</html>
